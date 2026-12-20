@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdulbosit Qodirjonov | Telegram Bot & AI Dasturchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --accent-glow: rgba(239, 68, 68, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--accent-glow), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.14), transparent 35%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      max-width: 720px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(239, 68, 68, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d1d5db;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #fca5a5;
+      font-size: 0.88rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Stack */
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-item {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+
+    /* Footer / Contact */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      margin: 28px 0 48px;
+    }
+
+    .contact-box h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">acrenomius<span>.</span>dev</div>
+      <nav>
+        <a href="#xizmatlar">Xizmatlar</a>
+        <a href="#loyihalar">Loyihalar</a>
+        <a href="#texnologiyalar">Texnologiyalar</a>
+        <a href="#boglanish">Bog'lanish</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge">Buyurtmalar uchun ochiq</div>
+        <h1>Telegram botlar va AI yechimlar bilan biznesingizni avtomatlashtiring</h1>
+        <p>
+          Men Abdulbosit Qodirjonov — Python dasturchi va AI yo'nalishi talabasi.
+          O'quv markazlari, do'konlar va Telegram kanallar uchun tezkor botlar,
+          AI-maslahatchilar hamda avtomatlashtirish skriptlarini yarataman.
+        </p>
+        <div class="buttons">
+          <a href="https://t.me/www_2117" target="_blank" class="btn btn-primary">Telegram'da yozish</a>
+          <a href="https://github.com/acrenomius" target="_blank" class="btn btn-secondary">GitHub profilim</a>
+        </div>
+      </section>
+
+      <section id="xizmatlar">
+        <h2 class="section-title">Xizmatlar</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Telegram botlar</h3>
+            <p>Buyurtma qabul qilish, ro'yxatdan o'tish, admin panel, test/quiz va kanal boshqaruvi uchun barqaror botlar.</p>
+            <div class="tags">
+              <span class="tag">aiogram</span>
+              <span class="tag">Pyrogram</span>
+              <span class="tag">Webhook</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>AI & API integratsiya</h3>
+            <p>Gemini va OpenAI API yordamida aqlli suhbatdosh botlar, avtomatik javob beruvchilar va kontent tizimlari.</p>
+            <div class="tags">
+              <span class="tag">Gemini API</span>
+              <span class="tag">OpenAI</span>
+              <span class="tag">Ollama</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Python avtomatlashtirish</h3>
+            <p>Fayllar (.srt, Excel, PDF) bilan ishlash, ma'lumotlarni qayta ishlash va tezkor backend API lar yaratish.</p>
+            <div class="tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQLite</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="loyihalar">
+        <h2 class="section-title">Tanlangan loyihalar</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>AI Suhbatdosh Bot</h3>
+            <p>Gemini API va SQLite xotira tizimiga ulangan Telegram bot. Foydalanuvchi bilan kontekstni eslab qolgan holda muloqot qiladi, Linux serverda systemd orqali 24/7 ishlaydi.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">SQLite</span>
+            </div>
+            <a href="https://github.com/acrenomius" target="_blank" class="project-link">Kod va tafsilotlar →</a>
+          </div>
+
+          <div class="card">
+            <h3>SRT Subtitr Tarjimon Bot</h3>
+            <p>Video subtitr (.srt) fayllarini vaqt kodlarini (timestamps) buzmagan holda asinxron ravishda tarjima qilib qaytaruvchi Telegram bot.</p>
+            <div class="tags">
+              <span class="tag">aiogram</span>
+              <span class="tag">Asyncio</span>
+              <span class="tag">Translation API</span>
+            </div>
+            <a href="https://github.com/acrenomius" target="_blank" class="project-link">Kod va tafsilotlar →</a>
+          </div>
+
+          <div class="card">
+            <h3>Autoposter & Webhook Backend</h3>
+            <p>Telegram kanallarga avtomatik post joylash va kontentni rejalashtirish uchun FastAPI va SQLAlchemy asosidagi backend tizimi.</p>
+            <div class="tags">
+              <span class="tag">FastAPI</span>
+              <span class="tag">SQLAlchemy</span>
+              <span class="tag">Telegram API</span>
+            </div>
+            <a href="https://github.com/acrenomius" target="_blank" class="project-link">Kod va tafsilotlar →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="texnologiyalar">
+        <h2 class="section-title">Texnologiyalar</h2>
+        <div class="stack-list">
+          <span class="stack-item">Python</span>
+          <span class="stack-item">aiogram</span>
+          <span class="stack-item">Pyrogram</span>
+          <span class="stack-item">FastAPI</span>
+          <span class="stack-item">PostgreSQL / pgvector</span>
+          <span class="stack-item">SQLite</span>
+          <span class="stack-item">Gemini & OpenAI API</span>
+          <span class="stack-item">Docker</span>
+          <span class="stack-item">Linux (Ubuntu)</span>
+          <span class="stack-item">HTML / CSS / JS</span>
+          <span class="stack-item">QGIS / PyQGIS</span>
+        </div>
+      </section>
+
+      <section id="boglanish">
+        <div class="contact-box">
+          <h2>Loyihangiz bormi?</h2>
+          <p>Qisqa qilib vazifani yozing — yechim va taxminiy muddatni tezda aytib beraman.</p>
+          <a href="https://t.me/www_2117" target="_blank" class="btn btn-primary">Telegram'da bog'lanish</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Abdulbosit Qodirjonov • Farg'ona, O'zbekiston
+    </footer>
+  </div>
+</body>
+</html>
