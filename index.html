@@ -160,6 +160,8 @@
       padding: 24px;
       backdrop-filter: blur(12px);
       transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
     }
 
     .card:hover {
@@ -176,6 +178,7 @@
       color: var(--muted);
       font-size: 0.93rem;
       margin-bottom: 16px;
+      flex-grow: 1;
     }
 
     .tags {
@@ -192,9 +195,15 @@
       color: #d1d5db;
     }
 
+    .project-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
     .project-link {
       display: inline-block;
-      margin-top: 14px;
       color: #fca5a5;
       font-size: 0.88rem;
       text-decoration: none;
@@ -292,7 +301,7 @@
         <div class="grid">
           <div class="card">
             <h3>Telegram botlar</h3>
-            <p>Buyurtma qabul qilish, ro'yxatdan o'tish, admin panel, test/quiz va kanal boshqaruvi uchun barqaror botlar.</p>
+            <p>Buyurtma qabul qilish, ro'yxatdan o'tish, admin panel, fayl konvertatsiya va kanal boshqaruvi uchun barqaror botlar.</p>
             <div class="tags">
               <span class="tag">aiogram</span>
               <span class="tag">Pyrogram</span>
@@ -301,7 +310,7 @@
           </div>
           <div class="card">
             <h3>AI & API integratsiya</h3>
-            <p>Gemini va OpenAI API yordamida aqlli suhbatdosh botlar, avtomatik javob beruvchilar va kontent tizimlari.</p>
+            <p>Gemini va OpenAI API yordamida aqlli FAQ-maslahatchilar, avtomatik javob beruvchilar va kontent tizimlari.</p>
             <div class="tags">
               <span class="tag">Gemini API</span>
               <span class="tag">OpenAI</span>
@@ -310,7 +319,7 @@
           </div>
           <div class="card">
             <h3>Python avtomatlashtirish</h3>
-            <p>Fayllar (.srt, Excel, PDF) bilan ishlash, ma'lumotlarni qayta ishlash va tezkor backend API lar yaratish.</p>
+            <p>Fayllar (Excel, Word, PDF) bilan ishlash, ma'lumotlarni qayta ishlash va tezkor FastAPI backend tizimlari.</p>
             <div class="tags">
               <span class="tag">FastAPI</span>
               <span class="tag">PostgreSQL</span>
@@ -324,36 +333,45 @@
         <h2 class="section-title">Tanlangan loyihalar</h2>
         <div class="grid">
           <div class="card">
-            <h3>AI Suhbatdosh Bot</h3>
-            <p>Gemini API va SQLite xotira tizimiga ulangan Telegram bot. Foydalanuvchi bilan kontekstni eslab qolgan holda muloqot qiladi, Linux serverda systemd orqali 24/7 ishlaydi.</p>
+            <h3>AI FAQ & Lead Bot</h3>
+            <p>Gemini API va SQLite xotira tizimiga ulangan Telegram bot. Mijozlarning savollariga avtomatik javob beradi, buyurtma/arizalarni qabul qiladi va ma'lumotlarni saqlaydi.</p>
             <div class="tags">
-              <span class="tag">Python</span>
+              <span class="tag">aiogram</span>
               <span class="tag">Gemini API</span>
               <span class="tag">SQLite</span>
             </div>
-            <a href="https://github.com/acrenomius" target="_blank" class="project-link">Kod va tafsilotlar →</a>
+            <div class="project-links">
+              <a href="https://github.com/acrenomius/ai-faq-lead-bot" target="_blank" class="project-link">GitHub kod →</a>
+            </div>
           </div>
 
           <div class="card">
-            <h3>SRT Subtitr Tarjimon Bot</h3>
-            <p>Video subtitr (.srt) fayllarini vaqt kodlarini (timestamps) buzmagan holda asinxron ravishda tarjima qilib qaytaruvchi Telegram bot.</p>
+            <h3>Doc / Excel Avto-hisobot Bot</h3>
+            <p>Excel (.xlsx) fayllardan avtomatik statistika va hisobot tayyorlaydigan, Word (.docx) va PDF (.pdf) fayllarni o'zaro konvertatsiya qiladigan Telegram bot.</p>
             <div class="tags">
               <span class="tag">aiogram</span>
-              <span class="tag">Asyncio</span>
-              <span class="tag">Translation API</span>
+              <span class="tag">openpyxl</span>
+              <span class="tag">python-docx</span>
+              <span class="tag">pypdf</span>
             </div>
-            <a href="https://github.com/acrenomius" target="_blank" class="project-link">Kod va tafsilotlar →</a>
+            <div class="project-links">
+              <a href="https://t.me/excel_helper1_bot" target="_blank" class="project-link">Telegram bot →</a>
+              <a href="https://github.com/acrenomius/excel-helper" target="_blank" class="project-link">GitHub kod →</a>
+            </div>
           </div>
 
           <div class="card">
-            <h3>Autoposter & Webhook Backend</h3>
-            <p>Telegram kanallarga avtomatik post joylash va kontentni rejalashtirish uchun FastAPI va SQLAlchemy asosidagi backend tizimi.</p>
+            <h3>FastAPI Lead CRM + Telegram</h3>
+            <p>Veb-saytdagi dark glassmorphism ariza formasidan kelgan mijoz ma'lumotlarini SQLite bazasiga saqlaydigan va darhol Telegram'ga xabar yuboradigan yengil CRM tizimi.</p>
             <div class="tags">
               <span class="tag">FastAPI</span>
-              <span class="tag">SQLAlchemy</span>
+              <span class="tag">SQLite</span>
               <span class="tag">Telegram API</span>
+              <span class="tag">Jinja2</span>
             </div>
-            <a href="https://github.com/acrenomius" target="_blank" class="project-link">Kod va tafsilotlar →</a>
+            <div class="project-links">
+              <a href="https://github.com/Acrenomius/lead_crm" target="_blank" class="project-link">GitHub kod →</a>
+            </div>
           </div>
         </div>
       </section>
@@ -368,6 +386,8 @@
           <span class="stack-item">PostgreSQL / pgvector</span>
           <span class="stack-item">SQLite</span>
           <span class="stack-item">Gemini & OpenAI API</span>
+          <span class="stack-item">openpyxl / pypdf</span>
+          <span class="stack-item">Render / Railway</span>
           <span class="stack-item">Docker</span>
           <span class="stack-item">Linux (Ubuntu)</span>
           <span class="stack-item">HTML / CSS / JS</span>
