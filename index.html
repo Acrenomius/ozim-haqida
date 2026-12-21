@@ -45,8 +45,8 @@ nav a:hover{color:var(--text)}
 nav a.active{color:var(--text);background:rgba(var(--rgb),.16)}
 .menu{display:none;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px}
 
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:80px 0 64px}
-.hero>*{min-width:0}
+.hero{padding:80px 0 64px}
+.hero>div{max-width:760px}
 .status{display:inline-flex;align-items:center;gap:9px;font:.8rem var(--mono);color:var(--soft)}
 .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
@@ -58,12 +58,6 @@ h1{font-size:clamp(2rem,4.2vw,3.05rem);line-height:1.13;letter-spacing:-.035em;m
 .primary{background:var(--btn);border-color:transparent;color:#fff;box-shadow:0 8px 28px rgba(var(--rgb),.28)}
 
 .glass{background:var(--card);border:1px solid var(--border);border-radius:var(--r);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.term{overflow:hidden;background:rgba(3,5,9,.66);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 60px rgba(var(--rgb),.12)}
-.term figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border);font:.76rem var(--mono);color:var(--muted)}
-.term pre{overflow-x:auto;padding:18px;font:.76rem/1.75 var(--mono);color:#d6dbe5}
-.k{color:var(--soft)}.s{color:#a5d6a7}.f{color:#93c5fd}.c{color:#7d8595}
-.log{border-top:1px solid var(--border);padding:12px 18px;font:.74rem var(--mono);color:var(--muted)}
-.log b{color:#4ade80;font-weight:600}
 
 section.view:not(.hero){padding:48px 0}
 h2{font-size:1.5rem;letter-spacing:-.025em;margin-bottom:24px}
@@ -100,7 +94,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .js .view.current{animation:view-in .4s ease both}
 @keyframes view-in{from{opacity:0}to{opacity:1}}
 
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding:48px 0 32px;gap:36px}}
+@media(max-width:860px){.hero{padding:48px 0 32px}}
 @media(max-width:680px){
 .js .menu{display:flex}
 .js nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:12px 20px 18px;background:var(--bg);border-bottom:1px solid var(--border)}
@@ -148,22 +142,6 @@ html{scroll-behavior:auto}
         <a class="btn" href="https://github.com/acrenomius" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>GitHub profilim</a>
       </div>
     </div>
-    <figure class="term glass" aria-label="FastAPI endpoint namunasi">
-      <figcaption><span>main.py (namuna)</span><span class="status"><span class="dot" aria-hidden="true"></span>online</span></figcaption>
-<pre tabindex="0"><code><span class="k">@app.post</span>(<span class="s">"/lead"</span>)
-<span class="k">async def</span> <span class="f">new_lead</span>(lead: Lead):
-    <span class="c"># 1. avval bazaga saqlash</span>
-    <span class="k">async with</span> aiosqlite.<span class="f">connect</span>(DB) <span class="k">as</span> db:
-        <span class="k">await</span> db.<span class="f">execute</span>(
-            <span class="s">"INSERT INTO leads(name, phone) VALUES(?, ?)"</span>,
-            (lead.name, lead.phone))
-        <span class="k">await</span> db.<span class="f">commit</span>()
-    <span class="c"># 2. keyin Telegram'ga xabar</span>
-    <span class="k">await</span> bot.<span class="f">send_message</span>(
-        ADMIN_ID, <span class="s">f"Yangi ariza: {lead.name}"</span>)
-    <span class="k">return</span> {<span class="s">"ok"</span>: <span class="k">True</span>}</code></pre>
-      <div class="log"><b>POST</b> /lead → SQLite → Telegram</div>
-    </figure>
   </section>
 
   <section class="view" id="xizmatlar" data-view="xizmatlar">
