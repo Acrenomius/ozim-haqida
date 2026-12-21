@@ -148,23 +148,7 @@ html{scroll-behavior:auto}
         <a class="btn" href="https://github.com/acrenomius" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#gh"/></svg>GitHub profilim</a>
       </div>
     </div>
-    <figure class="term glass" aria-label="FastAPI endpoint namunasi">
-      <figcaption><span>main.py (namuna)</span><span class="status"><span class="dot" aria-hidden="true"></span>online</span></figcaption>
-<pre tabindex="0"><code><span class="k">@app.post</span>(<span class="s">"/lead"</span>)
-<span class="k">async def</span> <span class="f">new_lead</span>(lead: Lead):
-    <span class="c"># 1. avval bazaga saqlash</span>
-    <span class="k">async with</span> aiosqlite.<span class="f">connect</span>(DB) <span class="k">as</span> db:
-        <span class="k">await</span> db.<span class="f">execute</span>(
-            <span class="s">"INSERT INTO leads(name, phone) VALUES(?, ?)"</span>,
-            (lead.name, lead.phone))
-        <span class="k">await</span> db.<span class="f">commit</span>()
-    <span class="c"># 2. keyin Telegram'ga xabar</span>
-    <span class="k">await</span> bot.<span class="f">send_message</span>(
-        ADMIN_ID, <span class="s">f"Yangi ariza: {lead.name}"</span>)
-    <span class="k">return</span> {<span class="s">"ok"</span>: <span class="k">True</span>}</code></pre>
-      <div class="log"><b>POST</b> /lead → SQLite → Telegram</div>
-    </figure>
-  </section>
+
 
   <section class="view" id="xizmatlar" data-view="xizmatlar">
     <h2><span class="index">01.</span>Xizmatlar</h2>
